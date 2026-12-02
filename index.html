@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X Media Downloader</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <div id="diag"></div>
+    <h1>X Media Downloader</h1>
+    <p class="hint">Paste one or more tweet links (one per line). Downloads videos, GIFs and original-quality images into Eagle.</p>
+
+    <textarea id="links" rows="5" placeholder="https://x.com/user/status/1234567890"></textarea>
+
+    <div class="row">
+      <button id="paste" class="ghost">Paste from clipboard</button>
+      <button id="go">Download to Eagle</button>
+    </div>
+
+    <label>Extra tags (comma-separated)
+      <input id="tags" type="text" placeholder="twitter, reference">
+    </label>
+
+    <details>
+      <summary>Advanced settings (yt-dlp)</summary>
+      <label>yt-dlp path
+        <input id="ytdlp" type="text" placeholder="yt-dlp">
+      </label>
+      <label>Use cookies from browser (for tweets that require login)
+        <input id="cookies" type="text" placeholder="chrome, firefox, edge… (leave empty if not needed)">
+      </label>
+    </details>
+
+    <ul id="list"></ul>
+  </main>
+  <script>
+    window.showDiag = function (m, ok) {
+      var d = document.getElementById('diag'); if (!d) return;
+      d.textContent = m; d.className = ok ? 'ok' : 'err';
+    };
+    window.addEventListener('error', function (e) {
+      window.showDiag('Script error: ' + e.message + ' (' + String(e.filename || '').split('/').pop() + ':' + e.lineno + ')');
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      window.showDiag('Error: ' + ((e.reason && e.reason.message) || e.reason));
+    });
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>

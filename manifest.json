@@ -1,0 +1,17 @@
+{
+  "id": "8f14e45f-ea4a-4f3b-9c2d-7a6b5e0f1234",
+  "version": "1.0.1",
+  "platform": "all",
+  "arch": "all",
+  "name": "X Media Downloader (Personal)",
+  "logo": "/logo.png",
+  "keywords": ["twitter", "x", "video", "image", "downloader"],
+  "devTools": false,
+  "main": {
+    "url": "index.html",
+    "width": 600,
+    "height": 620,
+    "minimumWidth": 480,
+    "minimumHeight": 420
+  }
+}
